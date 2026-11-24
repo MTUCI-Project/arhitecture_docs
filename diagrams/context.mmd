@@ -1,0 +1,37 @@
+%% D1 — контекст системы Oncast (Mermaid)
+%% Иллюстрирует FR-1…FR-10, NFR-4
+flowchart TB
+    OWNER(["Владелец станции"])
+    LISTENER(["Слушатель"])
+    ADMIN(["Администратор"])
+
+    subgraph SYSTEM["Граница системы Oncast"]
+      WEB["web-frontend\nReact SPA"]
+      CP["control-plane\nREST + WebSocket + RBAC"]
+      RE["radio-engine\nаудиоконвейер"]
+    end
+
+    PG[("PostgreSQL")]
+    RDS[("Redis 7\nradio.events · tts.* · blacklist")]
+    S3[("MinIO / S3")]
+    ICE[("Icecast\nMP3 mount")]
+    TTS(["Внешний TTS-воркер"])
+    PROM[("Prometheus")]
+
+    OWNER --> WEB
+    ADMIN --> WEB
+    LISTENER --> WEB
+    WEB -->|"REST + WS"| CP
+    CP --> PG
+    CP --> RDS
+    CP --> S3
+    CP -->|"HTTP /v1 (команды)"| RE
+    RE --> RDS
+    RE --> S3
+    RE -->|"Icecast source PUT"| ICE
+    ICE -->|"поток слушателю"| LISTENER
+    TTS -->|"XADD tts.events"| RDS
+    RE -->|"/metrics"| PROM
+
+    classDef external fill:#e8f0fe,stroke:#3367d6,color:#102a53;
+    class OWNER,LISTENER,ADMIN,TTS external;

@@ -1,0 +1,16 @@
+%% D5 — US-4b: ошибка запуска эфира (нет активного плейлиста)
+sequenceDiagram
+    actor Owner as Владелец станции
+    participant UI as web-frontend
+    participant CP as control-plane
+    participant DB as PostgreSQL
+    participant RE as radio-engine
+
+    Owner->>UI: Нажать «В эфир» у станции без плейлиста
+    UI->>CP: POST /stations/:id/start
+    CP->>DB: ensureStationOwner(stationId, userId)
+    CP->>DB: resolveScheduledPlaylist() / activePlaylistId
+    DB-->>CP: null
+    CP-->>UI: 400 NO_ACTIVE_PLAYLIST «Select playlist before start» + requestId
+    Note over UI,Owner: Пользователь видит ошибку и выбирает плейлист
+    Note over CP,RE: desiredState не меняется; PUT/POST /v1/* не вызываются; Icecast source не открывается

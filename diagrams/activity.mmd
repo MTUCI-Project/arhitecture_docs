@@ -1,0 +1,16 @@
+%% D2 — деятельность: основной бизнес-процесс «от трека до эфира»
+%% Иллюстрирует FR-2, FR-3, FR-4, FR-8
+flowchart TD
+    START(["Владелец вошёл в панель"]) --> CREATE["Создать станцию (FR-2)"]
+    CREATE --> PLAYLIST["Создать/выбрать плейлист"]
+    PLAYLIST --> UPLOAD["Загрузить аудио (FR-3)"]
+    UPLOAD --> CHECK{"Есть активный плейлист?"}
+    CHECK -- "нет" --> ERROR["400 NO_ACTIVE_PLAYLIST\n«Select playlist before start»"]
+    ERROR --> SELECT["Выбрать активный плейлист"]
+    SELECT --> CHECK
+    CHECK -- "да" --> STARTB["Нажать «В эфир» (FR-4)"]
+    STARTB --> ENGINE["radio-engine: кеш → decode → PCM → mixer → MP3"]
+    ENGINE --> ICE["Icecast: HTTP PUT /stations/{id}.mp3"]
+    ICE --> EVENT["XADD track.started / queue.low"]
+    EVENT --> LISTEN["Слушатель открывает /listen/{slug} (FR-8)"]
+    LISTEN --> END(["Слушатель слышит эфир"])

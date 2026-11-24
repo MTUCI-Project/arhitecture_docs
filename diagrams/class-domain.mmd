@@ -1,0 +1,48 @@
+%% D6 — структура: пять сущностей предметной области
+%% Имена совпадают с терминами раздела 1 документа 01-requirements.md
+classDiagram
+    class User {
+        +id : UUID
+        +email : string
+        +displayName : string
+        +roles : Role[]
+        +permissions : Permission[]
+    }
+    class Station {
+        +id : UUID
+        +ownerId : UUID
+        +slug : string
+        +mount : string
+        +desiredState : idle, on_air, stopped
+        +activePlaylistId : UUID
+        +queueRevision : int
+        +runtimeSnapshot : JSON
+    }
+    class Playlist {
+        +id : UUID
+        +stationId : UUID
+        +name : string
+        +deletedAt : datetime
+    }
+    class Track {
+        +id : UUID
+        +playlistId : UUID
+        +position : int
+        +title : string
+        +artist : string
+        +durationMs : int
+        +objectKey : string
+    }
+    class Announcement {
+        +id : UUID
+        +stationId : UUID
+        +kind : uploaded_audio, tts
+        +status : queued, generating, ready, failed, sent
+        +commandId : string
+        +objectKey : string
+    }
+
+    User "1" --> "0..*" Station : владеет
+    Station "1" --> "0..*" Playlist : содержит
+    Station "1" --> "0..*" Announcement : содержит
+    Playlist "1" --> "0..*" Track : содержит

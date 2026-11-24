@@ -1,0 +1,27 @@
+%% D4 — US-4: успешный запуск эфира
+sequenceDiagram
+    actor Owner as Владелец станции
+    participant UI as web-frontend
+    participant CP as control-plane
+    participant DB as PostgreSQL
+    participant RE as radio-engine
+    participant S3 as MinIO
+    participant RDS as Redis radio.events
+    participant IC as Icecast
+    participant L as Слушатель
+
+    Owner->>UI: Открыть станцию, выбрать плейлист, «В эфир»
+    UI->>CP: POST /stations/:id/start
+    CP->>DB: desiredState = on_air
+    CP->>RE: PUT /v1/stations/:id (mount, output, profile)
+    RE-->>CP: 200/201
+    CP->>RE: PUT /v1/stations/:id/queue {revision:1, tracks:≤5}
+    CP->>RE: POST /v1/stations/:id/play
+    RE->>S3: GetObject → локальный кеш
+    RE->>RE: ffmpeg decode → PCM → mixer → MP3
+    RE->>IC: HTTP PUT /stations/{id}.mp3
+    RE->>RDS: XADD station.started / track.started
+    CP->>RDS: XREAD consumer → EngineEvent + runtimeSnapshot
+    CP-->>UI: WS runtime {state:playing, currentTrack}
+    L->>IC: GET /stations/{id}.mp3
+    IC-->>L: MP3 поток (M83 — Midnight City)

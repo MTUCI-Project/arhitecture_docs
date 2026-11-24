@@ -1,0 +1,11 @@
+%% D7 — события: жизненный цикл объекта Announcement (FR-7, US-7)
+stateDiagram-v2
+    [*] --> queued : загрузить аудио / запросить TTS
+    queued --> generating : XADD tts.requests
+    queued --> ready : файл уже загружен (uploaded_audio)
+    generating --> ready : XADD tts.events status=ready
+    generating --> failed : XADD tts.events status=failed
+    ready --> sent : commandId принят radio-engine (202 queued=true)
+    ready --> queued : повтор commandId → 200 queued=false
+    sent --> [*] : announcement.finished
+    failed --> [*] : ошибка показана пользователю
