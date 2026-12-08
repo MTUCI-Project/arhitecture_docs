@@ -4,11 +4,28 @@
 
 | Файл | Задача | Содержание |
 |---|---|---|
-| [01-requirements.md](01-requirements.md) | 1–3 | Требования FR-1…FR-10, NFR-1…NFR-5, сценарии US-1…US-10, модели D1…D7 |
-| [02-scenarios.md](02-scenarios.md) | 2 | Пользовательские сценарии, примеры и обработка неверных данных |
-| [03-modeling.md](03-modeling.md) | 3 | Описание моделей и ссылки на диаграммы |
-| [diagrams/](diagrams/) | 3 | Mermaid-исходники и PNG-экспорт семи диаграмм |
-| [architecture/](architecture/README.md) | — | Ранее подготовленная архитектурная документация |
+| [01-requirements.md](01-requirements.md) | ЛР2, задачи 1–3 | Требования FR-1…FR-10, NFR-1…NFR-5, сценарии US-1…US-10, модели D1…D7 |
+| [02-scenarios.md](02-scenarios.md) | ЛР2, задача 2 | Пользовательские сценарии, примеры и обработка неверных данных |
+| [03-modeling.md](03-modeling.md) | ЛР2, задача 3 | Описание моделей и ссылки на диаграммы |
+| [diagrams/](diagrams/) | ЛР2, задача 3 | Mermaid-исходники и PNG-экспорт семи диаграмм |
+| [interface-contract.md](interface-contract.md) | ЛР3 | Контракт `POST /stations/{id}/announcements/tts`, примеры успеха и ошибки |
+| [02-validation.md](02-validation.md) | ЛР5 | CR-1: запрос на изменение, влияние, альтернативы, критерий приёмки |
+| [03-architecture.md](03-architecture.md) | ЛР5 | Схема компонентов CR-1 и реальные точки кода |
+| [04-testing.md](04-testing.md) | ЛР5–ЛР6 | Протокол проверки свойства и таблица обязательных FR |
+| [05-deployment.md](05-deployment.md) | ЛР6 | Развёртывание, демо-данные, остановка, ограничения |
+| [architecture/](architecture/README.md) | — | Архитектурная документация по компонентам |
+
+> Префиксы `02-` и `03-` используются двумя разными сериями документов: `02-scenarios`/`03-modeling` относятся к моделированию ЛР2, а `02-validation`/`03-architecture` — к анализу изменения ЛР5. Это разные файлы с разным назначением.
+
+## Соответствие ЛР2–ЛР6
+
+| Работа | Что готово в репозитории | Что осталось сделать вне этой среды |
+|---|---|---|
+| ЛР2 | `01-requirements.md` (FR/NFR/US/модели), `diagrams/`, таблица статуса в этом README и корневом README, `CHANGELOG.md` | Открыть PR из `lab-2`, получить ревью, слить и поставить тег `lab-2` |
+| ЛР3 | `interface-contract.md` для `POST /stations/{id}/announcements/tts` с двумя примерами | PR из `lab-3`, ревью и тег `lab-3` |
+| ЛР4 | Тесты в `control-plane`, `radio-engine`, `frontend`; workflow `control-plane/.github/workflows/ci.yml` и существующий `radio-engine/.github/workflows/ci.yml` | Прогон workflow на GitHub, PR с ошибочным и успешным прогоном, тег `lab-4` |
+| ЛР5 | `02-validation.md` (CR-1), `03-architecture.md` (схема), `04-testing.md` (протокол), вариант 1Б | Issue/PR CR-1, реализация UI TTS, ревью и тег `lab-5` |
+| ЛР6 | `04-testing.md` (таблица обязательных FR), `05-deployment.md`, корневой `docker-compose.yaml` (черновик), запись в `CHANGELOG.md` | Проверить Compose запуском, добавить Dockerfile для `control-plane`/`web-frontend`, выполнить ручные проверки на стеке, PR и тег `lab-6` |
 
 ## Таблица статуса требований
 
@@ -43,4 +60,3 @@
 | FR-8 | US-8 | D1, D2, D3 |
 | FR-9 | US-9 | D1, D3 |
 | FR-10 | US-10 | D1, D3 |
-# arhitecture_docs
