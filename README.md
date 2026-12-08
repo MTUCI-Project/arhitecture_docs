@@ -17,15 +17,6 @@
 
 > Префиксы `02-` и `03-` используются двумя разными сериями документов: `02-scenarios`/`03-modeling` относятся к моделированию ЛР2, а `02-validation`/`03-architecture` — к анализу изменения ЛР5. Это разные файлы с разным назначением.
 
-## Соответствие ЛР2–ЛР6
-
-| Работа | Что готово в репозитории | Что осталось сделать вне этой среды |
-|---|---|---|
-| ЛР2 | `01-requirements.md` (FR/NFR/US/модели), `diagrams/`, таблица статуса в этом README и корневом README, `CHANGELOG.md` | Открыть PR из `lab-2`, получить ревью, слить и поставить тег `lab-2` |
-| ЛР3 | `interface-contract.md` для `POST /stations/{id}/announcements/tts` с двумя примерами | PR из `lab-3`, ревью и тег `lab-3` |
-| ЛР4 | Тесты в `control-plane`, `radio-engine`, `frontend`; workflow `control-plane/.github/workflows/ci.yml` и существующий `radio-engine/.github/workflows/ci.yml` | Прогон workflow на GitHub, PR с ошибочным и успешным прогоном, тег `lab-4` |
-| ЛР5 | `02-validation.md` (CR-1), `03-architecture.md` (схема), `04-testing.md` (протокол), вариант 1Б | Issue/PR CR-1, реализация UI TTS, ревью и тег `lab-5` |
-| ЛР6 | `04-testing.md` (таблица обязательных FR), `05-deployment.md`, корневой `docker-compose.yaml` (черновик), запись в `CHANGELOG.md` | Проверить Compose запуском, добавить Dockerfile для `control-plane`/`web-frontend`, выполнить ручные проверки на стеке, PR и тег `lab-6` |
 
 ## Таблица статуса требований
 
